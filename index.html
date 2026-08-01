@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ValideX-AI — Demo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>ValideX-AI</h1>
+      <p class="tagline">Lightweight demo webapp — client-side validation playground</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <label for="input">Input</label>
+      <textarea id="input" placeholder='Enter JSON or text to validate...' rows="10"></textarea>
+
+      <div class="controls">
+        <button id="validate">Validate</button>
+        <button id="clear" class="alt">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Result</h2>
+      <pre id="result" class="result">No result yet.</pre>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Branch: webapp/add-index — intended as a minimal starting point for a web UI.</small>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
