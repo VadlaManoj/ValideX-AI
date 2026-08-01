@@ -1,21 +1,21 @@
+// frontend/src/services/api.js
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
+const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 
-const api = axios.create({
-  baseURL: API_BASE_URL,
+const client = axios.create({
+  baseURL: BASE,
+  timeout: 15000,
   headers: { 'Content-Type': 'application/json' }
 });
 
-api.interceptors.request.use(
-  config => {
-    const token = localStorage.getItem('auth_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  error => Promise.reject(error)
-);
+// Validation endpoints
+export const validateIdea = (payload) => client.post('/validate/idea', payload);
+export const getValidationReport = (id) => client.get(`/validate/report/${id}`);
 
-export default api;
+// Profile endpoints
+export const createProfile = (payload) => client.post('/profile', payload);
+export const getProfile = (userId) => client.get(`/profile/${userId}`);
+export const updateProfile = (userId, updates) => client.put(`/profile/${userId}`, updates);
+
+export default client;
